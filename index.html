@@ -329,10 +329,10 @@
         <details class="token-guide">
           <summary>配置说明</summary>
           <ol>
-            <li>点上面的「去创建一个 token」，类型选 Classic。</li>
-            <li>Note 随便填，scope 一个都不用勾。</li>
-            <li>生成后复制 ghp_ 开头的字符串，粘贴到上面的输入框并保存。</li>
-            <li>保存后左下角显示核心 5000 次/小时即生效，token 只存在本机。</li>
+            <li>点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。</li>
+            <li>Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。</li>
+            <li>生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。</li>
+            <li>保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。</li>
           </ol>
           <p>gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。</p>
         </details>
