@@ -1671,7 +1671,7 @@
     try {
       var headers = { 'Accept': 'application/vnd.github+json' };
       if (token) headers.Authorization = 'Bearer ' + token;
-      var res = await fetch('https://api.github.com/rate_limit', { headers: headers });
+      var res = await fetch('https://api.github.com/rate_limit?_=' + Date.now(), { headers: headers, cache: 'no-store' });
       if (res.status === 401 || res.status === 403) {
         msg.className = 'token-test-msg err';
         msg.textContent = I18N.t('无效或已过期（401）');
