@@ -2261,6 +2261,58 @@
     PATTERNS[code] = (PATTERNS[code] || []).concat(RELEASE_PATTERNS[code]);
   });
 
+  /* 预览图提示与 Release 链接 */
+  var PREVIEW_PATTERNS = {
+    en: [
+      [/^运行截图 · 点击放大$/, 'Live screenshot · click to enlarge'],
+      [/^预览图 · 点击放大$/, 'Preview · click to enlarge'],
+      [/^查看完整说明 ↗$/, 'View full notes ↗']
+    ],
+    'zh-TW': [
+      [/^运行截图 · 点击放大$/, '執行截圖 · 點擊放大'],
+      [/^预览图 · 点击放大$/, '預覽圖 · 點擊放大'],
+      [/^查看完整说明 ↗$/, '查看完整說明 ↗']
+    ],
+    ja: [
+      [/^运行截图 · 点击放大$/, '実行スクリーンショット · クリックで拡大'],
+      [/^预览图 · 点击放大$/, 'プレビュー · クリックで拡大'],
+      [/^查看完整说明 ↗$/, '完全な説明を見る ↗']
+    ],
+    ko: [
+      [/^运行截图 · 点击放大$/, '실행 스크린샷 · 클릭하여 확대'],
+      [/^预览图 · 点击放大$/, '미리보기 · 클릭하여 확대'],
+      [/^查看完整说明 ↗$/, '전체 설명 보기 ↗']
+    ],
+    fr: [
+      [/^运行截图 · 点击放大$/, 'Capture en ligne · cliquer pour agrandir'],
+      [/^预览图 · 点击放大$/, 'Aperçu · cliquer pour agrandir'],
+      [/^查看完整说明 ↗$/, 'Voir les notes complètes ↗']
+    ],
+    de: [
+      [/^运行截图 · 点击放大$/, 'Live-Screenshot · zum Vergrößern klicken'],
+      [/^预览图 · 点击放大$/, 'Vorschau · zum Vergrößern klicken'],
+      [/^查看完整说明 ↗$/, 'Vollständige Hinweise ↗']
+    ],
+    es: [
+      [/^运行截图 · 点击放大$/, 'Captura en vivo · clic para ampliar'],
+      [/^预览图 · 点击放大$/, 'Vista previa · clic para ampliar'],
+      [/^查看完整说明 ↗$/, 'Ver notas completas ↗']
+    ],
+    ru: [
+      [/^运行截图 · 点击放大$/, 'Скриншот сайта · нажмите для увеличения'],
+      [/^预览图 · 点击放大$/, 'Предпросмотр · нажмите для увеличения'],
+      [/^查看完整说明 ↗$/, 'Полные примечания ↗']
+    ],
+    pt: [
+      [/^运行截图 · 点击放大$/, 'Captura ao vivo · clique para ampliar'],
+      [/^预览图 · 点击放大$/, 'Pré-visualização · clique para ampliar'],
+      [/^查看完整说明 ↗$/, 'Ver notas completas ↗']
+    ]
+  };
+  Object.keys(PREVIEW_PATTERNS).forEach(function (code) {
+    PATTERNS[code] = (PATTERNS[code] || []).concat(PREVIEW_PATTERNS[code]);
+  });
+
   /* 相对时间：由 app.js 拼出的动态文案，按语言替换单位 */
   var REL = {
     en: { now: 'Just now', u: { '秒': 's ago', '分钟': ' min ago', '小时': ' hr ago', '天': ' days ago', '个月': ' months ago', '年': ' years ago' } },
@@ -2435,6 +2487,38 @@
   Object.keys(SAME_LANG).forEach(function (code) {
     if (!DICT[code]) DICT[code] = {};
     DICT[code]['这份 README 已经是当前界面语言，无需翻译。'] = SAME_LANG[code];
+  });
+
+  var LIVE_LABEL = {
+    en: 'Live screenshot · click to zoom',
+    'zh-TW': '執行畫面 · 點擊放大',
+    ja: '実行画面 · クリックで拡大',
+    ko: '실행 화면 · 클릭하여 확대',
+    fr: "Capture d'exécution · cliquez pour agrandir",
+    de: 'Laufzeitansicht · Klicken zum Vergrößern',
+    es: 'Captura en ejecución · haz clic para ampliar',
+    ru: 'Скриншот работы · нажмите для увеличения',
+    pt: 'Captura em execução · clique para ampliar'
+  };
+  Object.keys(LIVE_LABEL).forEach(function (code) {
+    if (!DICT[code]) DICT[code] = {};
+    DICT[code]['运行截图 · 点击放大'] = LIVE_LABEL[code];
+  });
+
+  var SEARCH_HISTORY_T = {
+    en: 'Search history',
+    'zh-TW': '搜尋紀錄',
+    ja: '検索履歴',
+    ko: '검색 기록',
+    fr: 'Historique de recherche',
+    de: 'Suchverlauf',
+    es: 'Historial de búsqueda',
+    ru: 'История поиска',
+    pt: 'Histórico de pesquisa'
+  };
+  Object.keys(SEARCH_HISTORY_T).forEach(function (code) {
+    if (!DICT[code]) DICT[code] = {};
+    DICT[code]['搜索历史'] = SEARCH_HISTORY_T[code];
   });
 
   var TITLES = {

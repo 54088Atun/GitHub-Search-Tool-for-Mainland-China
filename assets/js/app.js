@@ -21,7 +21,8 @@
     view: 'ug:view',
     ai: 'ug:ai',
     aiOn: 'ug:aiOn',
-    trAuto: 'ug:trAuto'
+    trAuto: 'ug:trAuto',
+    searchHistory: 'ug:searchHistory'
   };
 
   var LANG_COLOR = {
@@ -160,6 +161,7 @@
     view: 'grid',
     favorites: [],
     recent: [],
+    searchHistory: [],
     detail: null,
     quota: { search: null, core: null },
     lastKind: 'repositories',
@@ -626,12 +628,18 @@
     var lang = repo.language || '';
     var license = repo.license && repo.license.spdx_id && repo.license.spdx_id !== 'NOASSERTION' ? repo.license.spdx_id : '';
     var isNew = repo.created_at && (Date.now() - new Date(repo.created_at).getTime()) < 30 * DAY && repo.stargazers_count >= 5000;
+    var liveImg = repoLiveImage(repo, 640, 360);
+    var cardImg = liveImg || repoPreviewImage(full);
+    var ogAttr = liveImg ? ' data-og="' + esc(repoPreviewImage(full)) + '"' : '';
 
     var html = '<article class="repo-card" data-repo="' + esc(full) + '" style="--i:' + i + '" tabindex="0" role="button">';
 
-    html += '<div class="card-thumb" data-act="img-open" data-src="' + esc(repoPreviewImage(full)) + '" title="点击看大图">' +
-      '<span class="thumb-ph">' + esc(full) + '</span>' +
-      '<img src="' + esc(repoPreviewImage(full)) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></div>';
+    html += '<div class="card-thumb" data-act="img-open" data-src="' + esc(cardImg) + '" title="点击看大图">' +
+      '<span class="thumb-ph">' +
+      (avatar ? '<img class="thumb-avatar" src="' + esc(avatar) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+      '<b class="thumb-name">' + esc(full) + '</b>' +
+      '<small class="thumb-cap">' + (liveImg ? 'LIVE' : 'GitHub') + '</small></span>' +
+      '<img src="' + esc(cardImg) + '" alt=""' + ogAttr + ' loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async" referrerpolicy="no-referrer"></div>';
 
     html += '<div class="card-top">' +
       '<img class="avatar" src="' + esc(avatar) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' +
@@ -692,9 +700,10 @@
     frag.innerHTML = html;
     while (frag.firstChild) grid.appendChild(frag.firstChild);
     // 有些图在挂载前就已失败，error 事件收不到，这里补一遍检查
-    $$('.card-thumb img', grid).forEach(function (im) {
+    $$('.card-thumb > img', grid).forEach(function (im) {
       if (im.complete && im.naturalWidth === 0) hideBrokenPreview(im);
     });
+    $$('.card-thumb > img[data-og]', grid).forEach(watchLiveImage);
   }
 
   function renderLocalList() {
@@ -726,6 +735,93 @@
     $('#stateBox').hidden = true;
     renderResults(items, false, 'repositories');
     updateLoadMore();
+  }
+
+  /* ─────────── 搜索历史 ─────────── */
+  var HISTORY_MAX = 12;
+
+  function getSearchHistory() {
+    var raw = load('searchHistory', []);
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (x) { return x && typeof x.q === 'string' && x.q.trim(); })
+      .map(function (x) { return { q: x.q, ts: +x.ts || 0 }; })
+      .slice(0, HISTORY_MAX);
+  }
+
+  function saveSearchHistory(list) {
+    state.searchHistory = list.slice(0, HISTORY_MAX);
+    store('searchHistory', state.searchHistory);
+  }
+
+  function noteSearch(q) {
+    q = String(q == null ? '' : q).replace(/\s+/g, ' ').trim();
+    if (q.length < 2) return;
+    var list = getSearchHistory();
+    var now = Date.now();
+    var first = list[0];
+    // 连续输入产生的片段（react → react.dev）只保留最后一条，避免历史被前缀刷屏
+    if (first && now - first.ts < 20000 && (q.indexOf(first.q) === 0 || first.q.indexOf(q) === 0)) {
+      first.q = q;
+      first.ts = now;
+    } else {
+      list.unshift({ q: q, ts: now });
+    }
+    list = list.filter(function (x, i) { return i === 0 || x.q !== q; });
+    saveSearchHistory(list);
+    renderSearchHistory();
+  }
+
+  function removeSearchHistory(q) {
+    saveSearchHistory(getSearchHistory().filter(function (x) { return x.q !== q; }));
+    renderSearchHistory();
+  }
+
+  function renderSearchHistory() {
+    var panel = $('#searchHistory');
+    if (!panel) return;
+    var list = state.searchHistory.length ? state.searchHistory : getSearchHistory();
+    state.searchHistory = list;
+    if (!list.length) { panel.hidden = true; panel.innerHTML = ''; return; }
+    var rows = list.map(function (x) {
+      return '<div class="sh-item" role="button" tabindex="0" data-sh-q="' + esc(x.q) + '">' +
+        '<svg class="ic"><use href="#i-clock"/></svg>' +
+        '<span class="sh-q">' + esc(x.q) + '</span>' +
+        '<button class="sh-del" data-sh-del="' + esc(x.q) + '" title="' + esc(I18N.t('删除')) + '" aria-label="' + esc(I18N.t('删除')) + '">' +
+        '<svg class="ic"><use href="#i-x"/></svg></button></div>';
+    }).join('');
+    panel.innerHTML = '<div class="sh-head"><span class="sh-title">' + esc(I18N.t('搜索历史')) + '</span>' +
+      '<button class="sh-clear" data-sh-clear>' + esc(I18N.t('清空')) + '</button></div>' +
+      '<div class="sh-list">' + rows + '</div>';
+  }
+
+  function showSearchHistory() {
+    var panel = $('#searchHistory');
+    if (!panel) return;
+    renderSearchHistory();
+    if (state.searchHistory.length) panel.hidden = false;
+  }
+
+  function hideSearchHistory() {
+    var panel = $('#searchHistory');
+    if (panel) panel.hidden = true;
+  }
+
+  function useSearchQuery(q) {
+    q = String(q || '').trim();
+    if (!q) return;
+    var input = $('#searchInput');
+    input.value = q;
+    $('#searchClear').hidden = false;
+    hideSearchHistory();
+    hideChatPage();
+    state.q = q;
+    state.mode = 'search';
+    noteSearch(q);
+    $('#hero').hidden = true;
+    syncNav();
+    if (state.ai.enabled) { aiSearch(); return; }
+    resetType();
+    search();
   }
 
   function renderEmpty(title, sub, actions) {
@@ -1607,6 +1703,14 @@
     return 'https://opengraph.githubassets.com/1/' + full;
   }
 
+  // 项目主页在线运行截图；没有主页或主页就是 GitHub 仓库页时退回仓库卡
+  function repoLiveImage(repo, w, h) {
+    var home = repo && repo.homepage ? String(repo.homepage).trim() : '';
+    if (!/^https?:\/\//i.test(home)) return '';
+    if (/^https?:\/\/(www\.)?github\.com\//i.test(home)) return '';
+    return 'https://image.thum.io/get/width/' + w + '/crop/' + h + '/noanimate/' + home;
+  }
+
   // README 正文取前 limit 字，附带是否被截断
   function readmeBody(d, limit) {
     var t = (d && d.readme && d.readme.text) || '';
@@ -2101,8 +2205,11 @@
     }
     (m.repos || []).forEach(function (r) {
       var full = r.full_name;
+      var live = repoLiveImage(r, 320, 180);
+      var shot = live || repoPreviewImage(full);
+      var og = live ? ' data-og="' + esc(repoPreviewImage(full)) + '"' : '';
       html += '<article class="chat-repo" data-repo="' + esc(full) + '" tabindex="0" role="button">' +
-        '<div class="chat-repo-thumb"><img src="' + esc(repoPreviewImage(full)) + '" alt="" loading="lazy" referrerpolicy="no-referrer"><span>' + esc(full) + '</span></div>' +
+        '<div class="chat-repo-thumb"><img src="' + esc(shot) + '" alt=""' + og + ' loading="lazy" referrerpolicy="no-referrer"><span>' + esc(full) + '</span></div>' +
         '<div class="chat-repo-body">' +
         '<div class="chat-repo-top"><b>' + esc(full) + '</b><span class="chat-repo-star">★ ' + fmtNum(r.stargazers_count) + '</span></div>' +
         '<p>' + esc(truncate(r.description || '这个仓库还没有填写描述', 92)) + '</p>' +
@@ -2527,6 +2634,8 @@
     $('#searchInput').value = kw;
     $('#searchClear').hidden = false;
     hideChatPage();
+    noteSearch(kw);
+    hideSearchHistory();
 
     // GitHub 检索不认中文：中文建议交给 AI 搜索转成英文条件，没配 Key 就提示用户改英文
     if (/[\u4e00-\u9fa5]/.test(kw)) {
@@ -3312,6 +3421,23 @@
   // 图片挂了：收起破图，如果是预览图容器，顺手取消“点击看大图”
   function hideBrokenPreview(img) {
     if (!img || img.tagName !== 'IMG') return;
+    // 有 data-og 时先把在线截图换成 GitHub 预览图，并保留可点击放大
+    var og = img.getAttribute('data-og');
+    if (og) {
+      img.removeAttribute('data-og');
+      img.src = og;
+      img.style.display = '';
+      var wrap = img.closest && img.closest('[data-act="img-open"]');
+      if (wrap) wrap.setAttribute('data-src', og);
+      var hero = img.closest && img.closest('.repo-hero');
+      if (hero) {
+        var hint = hero.querySelector('.hero-hint');
+        if (hint) hint.textContent = (window.I18N ? I18N.t('预览图 · 点击放大') : '预览图 · 点击放大');
+      }
+      var cap = img.parentNode && img.parentNode.querySelector ? img.parentNode.querySelector('.thumb-cap') : null;
+      if (cap) cap.textContent = 'GitHub';
+      return;
+    }
     img.style.display = 'none';
     var box = img.closest && img.closest('[data-act="img-open"]');
     if (!box) return;
@@ -3320,6 +3446,15 @@
     box.style.cursor = 'default';
     var hint = box.querySelector('.hero-hint');
     if (hint) hint.style.display = 'none';
+  }
+
+  // 在线截图被网络拖住时不报错：超时还没出图就回退 GitHub 预览图
+  function watchLiveImage(img) {
+    if (!img || !img.getAttribute || !img.getAttribute('data-og')) return;
+    setTimeout(function () {
+      if (!img.isConnected || img.naturalWidth > 0) return;
+      if (img.getAttribute('data-og')) hideBrokenPreview(img);
+    }, 8000);
   }
 
   function openImgView(src) {
@@ -3341,11 +3476,13 @@
 
   function heroHTML(d) {
     if (!d || !d.full) return '';
-    var src = repoPreviewImage(d.full);
+    var live = repoLiveImage(d.repo, 1200, 700);
+    var src = live || repoPreviewImage(d.full);
+    var ogAttr = live ? ' data-og="' + esc(repoPreviewImage(d.full)) + '"' : '';
     return '<div class="repo-hero" data-act="img-open" data-src="' + esc(src) + '" title="点击查看大图">' +
       '<span class="thumb-ph hero-ph">' + esc(d.full) + '</span>' +
-      '<img src="' + esc(src) + '" alt="' + esc(d.full) + ' 预览图" loading="lazy" referrerpolicy="no-referrer">' +
-      '<span class="hero-hint">预览图 · 点击放大</span></div>';
+      '<img src="' + esc(src) + '" alt="' + esc(d.full + ' 预览图') + '"' + ogAttr + ' loading="eager" referrerpolicy="no-referrer">' +
+      '<span class="hero-hint">' + (live ? '运行截图 · 点击放大' : '预览图 · 点击放大') + '</span></div>';
   }
 
   // 渲染完补三件小事：预览图和 README 图片加载失败就收起，点开看大图，顺手触发总结
@@ -3358,7 +3495,7 @@
     if (hero) {
       var heroImg = hero.querySelector('img');
       if (heroImg && heroImg.complete && heroImg.naturalWidth === 0) hideBrokenPreview(heroImg);
-      else if (heroImg) heroImg.onerror = function () { hideBrokenPreview(heroImg); };
+      if (heroImg) watchLiveImage(heroImg);
     }
 
     $$('.md img', body).forEach(function (im) {
@@ -3661,11 +3798,16 @@
   }
 
   /* ─────────── 事件绑定 ─────────── */
+  var historyNoteTimer = null;
   var liveSearch = debounce(function () {
     var v = $('#searchInput').value.trim();
     hideChatPage();
     $('#searchClear').hidden = !v;
-    if (!v) { goHome(); return; }
+    if (!v) {
+      clearTimeout(historyNoteTimer);
+      goHome();
+      return;
+    }
     // AI 模式下输入不自动请求（每次输入都会烧 API 额度），只在回车 / 点搜索时触发
     if (state.ai.enabled) return;
     state.q = v;
@@ -3673,6 +3815,10 @@
     $('#hero').hidden = true;
     syncNav();
     search();
+    clearTimeout(historyNoteTimer);
+    historyNoteTimer = setTimeout(function () {
+      if (state.mode === 'search' && $('#searchInput').value.trim() === v) noteSearch(v);
+    }, 1700);
   }, 560);
 
   function bindEvents() {
@@ -3691,34 +3837,75 @@
     // 搜索
     var input = $('#searchInput');
     var composing = false;
+    input.addEventListener('focus', function () { showSearchHistory(); });
+    input.addEventListener('click', function () { showSearchHistory(); });
     input.addEventListener('compositionstart', function () { composing = true; });
     input.addEventListener('compositionend', function () { composing = false; liveSearch(); });
-    input.addEventListener('input', function () { if (!composing) liveSearch(); });
+    input.addEventListener('input', function () {
+      if (!composing) liveSearch();
+      if (input.value.trim()) hideSearchHistory();
+    });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (liveSearch.cancel) liveSearch.cancel();
+        clearTimeout(historyNoteTimer);
         var v = input.value.trim();
         state.q = v;
         $('#searchClear').hidden = !v;
         if (!v) { goHome(); return; }
         hideChatPage();
+        hideSearchHistory();
         state.mode = 'search';
+        noteSearch(v);
         if (state.ai.enabled) { aiSearch(); return; }
         resetType();
         $('#hero').hidden = true;
         syncNav();
         search();
       } else if (e.key === 'Escape') {
+        hideSearchHistory();
         input.blur();
       }
     });
     $('#searchClear').addEventListener('click', function () {
       input.value = '';
       $('#searchClear').hidden = true;
+      hideSearchHistory();
       goHome();
       input.focus();
     });
+
+    var histPanel = $('#searchHistory');
+    if (histPanel) {
+      histPanel.addEventListener('click', function (e) {
+        var del = e.target.closest('[data-sh-del]');
+        if (del) {
+          e.preventDefault(); e.stopPropagation();
+          removeSearchHistory(del.getAttribute('data-sh-del'));
+          return;
+        }
+        var clear = e.target.closest('[data-sh-clear]');
+        if (clear) {
+          e.preventDefault();
+          saveSearchHistory([]);
+          renderSearchHistory();
+          return;
+        }
+        var item = e.target.closest('[data-sh-q]');
+        if (item) useSearchQuery(item.getAttribute('data-sh-q'));
+      });
+      histPanel.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var item = e.target.closest('[data-sh-q]');
+        if (!item || e.target.closest('[data-sh-del]')) return;
+        e.preventDefault();
+        useSearchQuery(item.getAttribute('data-sh-q'));
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#searchWrap')) hideSearchHistory();
+      });
+    }
 
     // Chat Agent
     chatScrollerEl = document.querySelector('.scroll-area');
@@ -4221,6 +4408,8 @@
     state.q = q;
     $('#searchClear').hidden = false;
     state.mode = 'search';
+    noteSearch(q);
+    hideSearchHistory();
     $('#hero').hidden = true;
     syncNav();
     search();
@@ -4314,6 +4503,7 @@
   function init() {
     state.favorites = load('fav', []) || [];
     state.recent = load('recent', []) || [];
+    state.searchHistory = getSearchHistory();
     state.perPage = load('perPage', 30) || 30;
     state.view = load('view', 'grid') || 'grid';
     state.ai.enabled = !!load('aiOn', false);
@@ -4337,6 +4527,7 @@
   // 界面语言切换后：已经生成的总结/译文若还是旧语言，就作废并按新语言重来
   document.addEventListener('ug:lang', function (e) {
     var lang = (e && e.detail && e.detail.lang) || aiOutputLang();
+    renderSearchHistory();
     var d = state.detail;
     var settings = document.getElementById('settingsLayer');
     if (!d && state.ai && state.ai.plan && state.ai.enabled && state.q &&

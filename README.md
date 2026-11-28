@@ -177,12 +177,12 @@ The second entry in the sidebar is "Chat Agent". It is not the same as the AI as
 
 ### Project preview images
 
-GitHub generates a preview image for every public repository (`opengraph.githubassets.com`), and the page uses it directly:
+Cards and the detail header prefer a live screenshot of the project's homepage (captured by thum.io; the homepage URL is sent to that service). When there is no homepage, or the screenshot fails, it falls back to GitHub's auto-generated repository card:
 
 - A 104px banner at the top of each card, slightly zooming on hover
 - A 148px image at the top of the drawer; the cursor becomes a magnifier and clicking opens the original (README images open the same way)
 - The viewer shows the original image; click anywhere or press `Esc` to close
-- If the image fails to load (no network, or a repository too new to have one), there is no broken image: it falls back to a gradient placeholder showing `owner/repo`
+- If both the live screenshot and the GitHub preview fail (no network, or a repository too new to have one), there is no broken image: a gradient placeholder shows `owner/repo`
 
 ### Languages
 
@@ -296,6 +296,7 @@ python -m http.server 8787
 - 关键词搜索仓库 / 用户，支持 GitHub 原生语法：`language:go stars:>1000 pushed:>2025-01-01`
 - 语言、排序（最佳匹配 / 星标 / Fork / 更新时间）、更新时间窗、星标门槛四维筛选
 - 无限滚动，最多翻到 GitHub 允许的 1000 条结果；连续换词时旧请求不会把新结果覆盖掉
+- 搜索历史：点搜索框就能看到最近搜过的 12 条查询，点一条直接重搜；支持单条删除和一键清空，数据只存在本机浏览器
 - 「手气不错」随机抽一个高星仓库
 
 **AI 搜索**
@@ -327,12 +328,12 @@ python -m http.server 8787
 
 - README 渲染：标题、列表、代码块、表格、引用、徽章行、相对路径图片自动重写
 - AI 助手：详情页菜单栏里单独一页，上半是 500 字以内的分节总结（流式逐字输出、可复制、可重跑），下半是项目问答框（流式回答），能基于 README 全文和仓库信息连续追问
-- 项目预览图：列表卡片顶部一条横幅，详情页顶部一张大图，都来自 GitHub 自动生成的仓库预览图；点一下放大看原图，README 正文里的图同样能点开
+- 项目预览图：卡片和详情页顶部优先显示项目主页的在线运行截图（由 thum.io 抓取，主页地址会发给该服务），没有主页或截图失败时回退到 GitHub 自动生成的仓库卡；点一下放大看原图，README 正文里的图同样能点开
 - README 自动翻译：打开项目就在后台逐段把正文翻成当前界面语言，翻好一段显示一段，翻完整篇自动切换（你已在读原文就只点亮按钮），随时能切回原文，翻到一半能点「取消」，没翻完的段可一键继续补
 - 头部和「概览」里的仓库地址都能一键复制，克隆命令同样
 - 语言构成条形图、star / fork / watcher / issue 计数
 - Top 贡献者、最新 Releases（正文 Markdown 渲染 + 附件下载与大小）
-- 收藏与最近浏览，数据只存在本机浏览器
+- 收藏、最近浏览与搜索历史，数据只存在本机浏览器
 
 **体验**
 
