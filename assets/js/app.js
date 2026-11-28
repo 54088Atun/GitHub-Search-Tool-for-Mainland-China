@@ -1657,6 +1657,42 @@
     }
   }
 
+  async function testToken() {
+    var btn = $('#tokenTest');
+    var msg = $('#tokenTestMsg');
+    if (!btn || !msg) return;
+    var token = ($('#tokenInput') && $('#tokenInput').value || '').trim();
+    var label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = I18N.t('测试中…');
+    msg.hidden = false;
+    msg.className = 'token-test-msg';
+    msg.textContent = I18N.t('测试中…');
+    try {
+      var headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      var res = await fetch('https://api.github.com/rate_limit', { headers: headers });
+      if (res.status === 401 || res.status === 403) {
+        msg.className = 'token-test-msg err';
+        msg.textContent = I18N.t('无效或已过期（401）');
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var c = data.resources.core;
+      var s = data.resources.search;
+      msg.className = 'token-test-msg ok';
+      msg.textContent = (token ? I18N.t('有效') : I18N.t('匿名')) +
+        ' · core ' + c.remaining + '/' + c.limit + ' · search ' + s.remaining + '/' + s.limit;
+    } catch (e) {
+      msg.className = 'token-test-msg err';
+      msg.textContent = I18N.t('网络错误');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label || I18N.t('测试 Token');
+    }
+  }
+
   /* ─────────── AI 助手（项目总结 + 项目问答，独立一页）─────────── */
   var SUM_PREFIX = 'ug:sum2:';     // 换前缀，旧的四行总结缓存直接作废
   var SUM_TTL = 7 * DAY;
@@ -4325,6 +4361,7 @@
     });
 
     $('#aiTest').addEventListener('click', testAIConnection);
+    $('#tokenTest').addEventListener('click', testToken);
     $$('.ai-presets button').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = AI_PRESETS[b.getAttribute('data-preset')];

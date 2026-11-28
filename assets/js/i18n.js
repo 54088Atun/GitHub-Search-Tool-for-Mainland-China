@@ -224,13 +224,7 @@
       '已退出登录': 'Signed out',
       '删除': 'Remove',
       '当前账号': 'Current',
-      '点击任意处关闭': 'Click anywhere to close',
-      '配置说明': 'Setup guide',
-      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Click "Create a token" above; Classic or Fine-grained both work.',
-      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic needs no scopes; for Fine-grained choose Public repositories (read-only) and add no permissions.',
-      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Copy the generated ghp_ or github_pat_ string, paste it into the field above and save.',
-      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'Once saved, the bottom-left quota shows 5,000 core calls/hour. The token stays on this device; pick an expiry that suits you.',
-      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_ tokens from the gh CLI are not accepted here; 401/403 usually means the token is invalid or not active yet.'
+      '点击任意处关闭': 'Click anywhere to close'
     },
 
     'zh-TW': {
@@ -2317,6 +2311,183 @@
   };
   Object.keys(PREVIEW_PATTERNS).forEach(function (code) {
     PATTERNS[code] = (PATTERNS[code] || []).concat(PREVIEW_PATTERNS[code]);
+  });
+
+  /* Token 配置说明与测试按钮（全部 10 种语言） */
+  var TOKEN_TEXT = {
+    en: {
+      '配置说明': 'Setup guide',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Click "Create a token" above; Classic or Fine-grained both work.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic needs no scopes; for Fine-grained choose Public repositories (read-only) and add no permissions.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Copy the generated ghp_ or github_pat_ string, paste it into the field above and save.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'Once saved, the bottom-left quota shows 5,000 core calls/hour. The token stays on this device; pick an expiry that suits you.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_ tokens from the gh CLI are not accepted here; 401/403 usually means the token is invalid or not active yet.',
+      '测试 Token': 'Test token',
+      '测试中…': 'Testing…',
+      '有效': 'Valid',
+      '无效或已过期（401）': 'Invalid or expired (401)',
+      '匿名': 'Anonymous',
+      '网络错误': 'Network error'
+    },
+    'zh-TW': {
+      '配置说明': '設定說明',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': '點上面的「去建立一個 token」，Classic 或 Fine-grained 都可以。',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic 不用勾 scope；Fine-grained 選 Public repositories (read-only)，Permissions 不用加。',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': '產生後複製 ghp_ 或 github_pat_ 開頭的字串，貼到上面的輸入框並儲存。',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': '儲存後左下角顯示核心 5000 次/小時即生效；token 只存在本機，過期時間依需求選擇。',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_ 開頭的是 gh CLI 的 token，這裡不收；出現 401/403 多半是 token 失效或尚未生效。',
+      '测试 Token': '測試 Token',
+      '测试中…': '測試中…',
+      '有效': '有效',
+      '无效或已过期（401）': '無效或已過期（401）',
+      '匿名': '匿名',
+      '网络错误': '網路錯誤'
+    },
+    ja: {
+      '配置说明': '設定ガイド',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': '上の「トークンを作成」をクリック。Classic でも Fine-grained でも構いません。',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic は scope 不要。Fine-grained は Public repositories (read-only) を選び、Permissions は追加しません。',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': '生成後、ghp_ または github_pat_ で始まる文字列をコピーし、上の入力欄に貼り付けて保存します。',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': '保存後、左下のクォータがコア 5,000 回/時間になれば有効です。トークンはこの端末にのみ保存され、有効期限は必要に応じて選べます。',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_ で始まる gh CLI のトークンはここでは使えません。401/403 はトークンの失効か未反映がほとんどです。',
+      '测试 Token': 'Token をテスト',
+      '测试中…': 'テスト中…',
+      '有效': '有効',
+      '无效或已过期（401）': '無効または期限切れ（401）',
+      '匿名': '匿名',
+      '网络错误': 'ネットワークエラー'
+    },
+    ko: {
+      '配置说明': '설정 안내',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': '위의 "토큰 만들기"를 클릭하세요. Classic 또는 Fine-grained 모두 가능합니다.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic은 scope를 선택하지 않습니다. Fine-grained는 Public repositories (read-only)를 선택하고 Permissions는 추가하지 않습니다.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': '생성 후 ghp_ 또는 github_pat_로 시작하는 문자열을 복사해 위 입력란에 붙여넣고 저장하세요.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': '저장 후 왼쪽 아래 할당량이 코어 5,000회/시간으로 표시되면 적용된 것입니다. 토큰은 이 기기에만 저장되며 만료 기간은 필요에 맞게 선택하세요.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_로 시작하는 gh CLI 토큰은 여기서 사용할 수 없습니다. 401/403은 대부분 토큰 만료 또는 아직 적용되지 않은 경우입니다.',
+      '测试 Token': 'Token 테스트',
+      '测试中…': '테스트 중…',
+      '有效': '유효',
+      '无效或已过期（401）': '유효하지 않거나 만료됨 (401)',
+      '匿名': '익명',
+      '网络错误': '네트워크 오류'
+    },
+    fr: {
+      '配置说明': 'Guide de configuration',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Cliquez sur « Create a token » ci-dessus ; Classic ou Fine-grained, les deux fonctionnent.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic ne demande aucun scope ; pour Fine-grained, choisissez Public repositories (read-only) sans ajouter de permissions.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Copiez la chaîne ghp_ ou github_pat_ générée, collez-la dans le champ ci-dessus et enregistrez.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'Une fois enregistré, le quota en bas à gauche affiche 5 000 appels cœur/heure. Le jeton reste sur cet appareil ; choisissez l’expiration qui vous convient.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'Les jetons gho_ du CLI gh ne sont pas acceptés ici ; 401/403 signifie généralement un jeton invalide ou pas encore actif.',
+      '测试 Token': 'Tester le token',
+      '测试中…': 'Test en cours…',
+      '有效': 'Valide',
+      '无效或已过期（401）': 'Invalide ou expiré (401)',
+      '匿名': 'Anonyme',
+      '网络错误': 'Erreur réseau'
+    },
+    de: {
+      '配置说明': 'Einrichtungshilfe',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Klicke oben auf „Create a token“; Classic oder Fine-grained funktionieren beide.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic braucht keine Scopes; bei Fine-grained „Public repositories (read-only)“ wählen und keine Permissions hinzufügen.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Kopiere die erzeugte Zeichenfolge (ghp_ oder github_pat_), füge sie oben ein und speichere.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'Nach dem Speichern zeigt das Kontingent unten links 5.000 Core-Aufrufe/Stunde. Der Token bleibt auf diesem Gerät; wähle eine passende Gültigkeit.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_-Tokens der gh-CLI werden hier nicht akzeptiert; 401/403 bedeutet meist, dass der Token ungültig oder noch nicht aktiv ist.',
+      '测试 Token': 'Token testen',
+      '测试中…': 'Wird getestet…',
+      '有效': 'Gültig',
+      '无效或已过期（401）': 'Ungültig oder abgelaufen (401)',
+      '匿名': 'Anonym',
+      '网络错误': 'Netzwerkfehler'
+    },
+    es: {
+      '配置说明': 'Guía de configuración',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Haz clic en «Create a token» arriba; sirven tanto Classic como Fine-grained.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic no necesita scopes; en Fine-grained elige Public repositories (read-only) y no añadas permisos.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Copia la cadena ghp_ o github_pat_ generada, pégala en el campo de arriba y guarda.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'Una vez guardado, la cuota abajo a la izquierda muestra 5.000 llamadas core/hora. El token se queda en este dispositivo; elige la caducidad que prefieras.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'Los tokens gho_ del CLI gh no se aceptan aquí; 401/403 suele significar token inválido o aún no activo.',
+      '测试 Token': 'Probar token',
+      '测试中…': 'Probando…',
+      '有效': 'Válido',
+      '无效或已过期（401）': 'Inválido o caducado (401)',
+      '匿名': 'Anónimo',
+      '网络错误': 'Error de red'
+    },
+    ru: {
+      '配置说明': 'Инструкция по настройке',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Нажмите «Create a token» выше; подойдёт Classic или Fine-grained.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic — без scope; для Fine-grained выберите Public repositories (read-only) и не добавляйте permissions.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Скопируйте строку, начинающуюся с ghp_ или github_pat_, вставьте в поле выше и сохраните.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'После сохранения внизу слева будет 5 000 core-запросов/час. Токен хранится только на этом устройстве; срок действия выберите по необходимости.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'Токены gho_ из gh CLI здесь не принимаются; 401/403 обычно означает, что токен недействителен или ещё не активен.',
+      '测试 Token': 'Проверить токен',
+      '测试中…': 'Проверка…',
+      '有效': 'Действителен',
+      '无效或已过期（401）': 'Недействителен или истёк (401)',
+      '匿名': 'Анонимно',
+      '网络错误': 'Ошибка сети'
+    },
+    pt: {
+      '配置说明': 'Guia de configuração',
+      '点上面的「去创建一个 token」，Classic 或 Fine-grained 都行。': 'Clique em "Create a token" acima; Classic ou Fine-grained funcionam.',
+      'Classic 不用勾 scope；Fine-grained 选 Public repositories (read-only)，Permissions 不用加。': 'Classic não precisa de escopos; no Fine-grained escolha Public repositories (read-only) e não adicione permissões.',
+      '生成后复制 ghp_ 或 github_pat_ 开头的字符串，粘贴到上面的输入框并保存。': 'Copie a string gerada (ghp_ ou github_pat_), cole no campo acima e salve.',
+      '保存后左下角显示核心 5000 次/小时即生效；token 只存本机，过期时间按需选。': 'Depois de salvar, a cota no canto inferior esquerdo mostra 5.000 chamadas core/hora. O token fica neste dispositivo; escolha a validade que preferir.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'Tokens gho_ da CLI gh não são aceitos aqui; 401/403 geralmente significa token inválido ou ainda não ativo.',
+      '测试 Token': 'Testar token',
+      '测试中…': 'Testando…',
+      '有效': 'Válido',
+      '无效或已过期（401）': 'Inválido ou expirado (401)',
+      '匿名': 'Anônimo',
+      '网络错误': 'Erro de rede'
+    }
+  };
+  Object.keys(TOKEN_TEXT).forEach(function (code) {
+    if (!DICT[code]) DICT[code] = {};
+    Object.keys(TOKEN_TEXT[code]).forEach(function (key) { DICT[code][key] = TOKEN_TEXT[code][key]; });
+  });
+
+  /* Token 测试结果（带动态数字） */
+  var TOKEN_STATUS_PATTERNS = {
+    en: [
+      [/^匿名 · core (.+) · search (.+)$/, 'Anonymous · core $1 · search $2'],
+      [/^有效 · core (.+) · search (.+)$/, 'Valid · core $1 · search $2']
+    ],
+    'zh-TW': [
+      [/^匿名 · core (.+) · search (.+)$/, '匿名 · 核心 $1 · 搜尋 $2'],
+      [/^有效 · core (.+) · search (.+)$/, '有效 · 核心 $1 · 搜尋 $2']
+    ],
+    ja: [
+      [/^匿名 · core (.+) · search (.+)$/, '匿名 · コア $1 · 検索 $2'],
+      [/^有效 · core (.+) · search (.+)$/, '有効 · コア $1 · 検索 $2']
+    ],
+    ko: [
+      [/^匿名 · core (.+) · search (.+)$/, '익명 · 코어 $1 · 검색 $2'],
+      [/^有效 · core (.+) · search (.+)$/, '유효 · 코어 $1 · 검색 $2']
+    ],
+    fr: [
+      [/^匿名 · core (.+) · search (.+)$/, 'Anonyme · cœur $1 · recherche $2'],
+      [/^有效 · core (.+) · search (.+)$/, 'Valide · cœur $1 · recherche $2']
+    ],
+    de: [
+      [/^匿名 · core (.+) · search (.+)$/, 'Anonym · Core $1 · Suche $2'],
+      [/^有效 · core (.+) · search (.+)$/, 'Gültig · Core $1 · Suche $2']
+    ],
+    es: [
+      [/^匿名 · core (.+) · search (.+)$/, 'Anónimo · core $1 · búsqueda $2'],
+      [/^有效 · core (.+) · search (.+)$/, 'Válido · core $1 · búsqueda $2']
+    ],
+    ru: [
+      [/^匿名 · core (.+) · search (.+)$/, 'Анонимно · core $1 · поиск $2'],
+      [/^有效 · core (.+) · search (.+)$/, 'Действителен · core $1 · поиск $2']
+    ],
+    pt: [
+      [/^匿名 · core (.+) · search (.+)$/, 'Anônimo · core $1 · busca $2'],
+      [/^有效 · core (.+) · search (.+)$/, 'Válido · core $1 · busca $2']
+    ]
+  };
+  Object.keys(TOKEN_STATUS_PATTERNS).forEach(function (code) {
+    PATTERNS[code] = (PATTERNS[code] || []).concat(TOKEN_STATUS_PATTERNS[code]);
   });
 
   /* 相对时间：由 app.js 拼出的动态文案，按语言替换单位 */
