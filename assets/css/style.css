@@ -875,6 +875,14 @@ button { cursor: pointer; }
 [data-theme="light"] .field input, [data-theme="light"] .field select { background: #f4f7fb; }
 .field input:focus, .field select:focus { border-color: rgba(124,92,255,.55); box-shadow: 0 0 0 3px rgba(124,92,255,.14); }
 .field .hint { margin: 0; font-size: 11.5px; line-height: 1.65; color: var(--text-3); }
+
+/* Token 配置说明（可折叠） */
+.token-guide { margin: 7px 0 0; font-size: 11.5px; color: var(--text-3); }
+.token-guide summary { cursor: pointer; color: var(--accent-2); font-size: 11.5px; }
+.token-guide summary:hover { text-decoration: underline; }
+.token-guide ol { margin: 7px 0 5px; padding-left: 17px; line-height: 1.7; }
+.token-guide li { margin: 1px 0; }
+.token-guide p { margin: 2px 0 0; line-height: 1.6; }
 .field-group {
   border: 1px solid var(--line); border-radius: 12px; padding: 13px;
   display: flex; flex-direction: column; gap: 13px;

@@ -326,6 +326,16 @@
         <input id="tokenInput" type="password" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
         <p class="hint">未填写时匿名访问：搜索 10 次/分钟、其余接口 60 次/小时。填入只读 token（无需任何 scope）后搜索提升至 30 次/分钟、接口 5000 次/小时。token 只保存在本机浏览器。</p>
         <a class="link-mini" href="https://github.com/settings/tokens/new?description=USE%20GITHUB&scopes=" target="_blank" rel="noopener">去创建一个 token ↗</a>
+        <details class="token-guide">
+          <summary>配置说明</summary>
+          <ol>
+            <li>点上面的「去创建一个 token」，类型选 Classic。</li>
+            <li>Note 随便填，scope 一个都不用勾。</li>
+            <li>生成后复制 ghp_ 开头的字符串，粘贴到上面的输入框并保存。</li>
+            <li>保存后左下角显示核心 5000 次/小时即生效，token 只存在本机。</li>
+          </ol>
+          <p>gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。</p>
+        </details>
       </div>
 
       <div class="field-group" id="aiSettings">

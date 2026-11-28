@@ -224,7 +224,13 @@
       '已退出登录': 'Signed out',
       '删除': 'Remove',
       '当前账号': 'Current',
-      '点击任意处关闭': 'Click anywhere to close'
+      '点击任意处关闭': 'Click anywhere to close',
+      '配置说明': 'Setup guide',
+      '点上面的「去创建一个 token」，类型选 Classic。': 'Click "Create a token" above and choose Classic.',
+      'Note 随便填，scope 一个都不用勾。': 'Any note will do; select no scopes.',
+      '生成后复制 ghp_ 开头的字符串，粘贴到上面的输入框并保存。': 'Copy the generated ghp_ string, paste it into the field above and save.',
+      '保存后左下角显示核心 5000 次/小时即生效，token 只存在本机。': 'Once saved, the bottom-left quota shows 5,000 core calls/hour. The token stays on this device.',
+      'gho_ 开头的是 gh CLI 的 token，这里不接收；出现 401/403 多半是 token 失效或尚未生效。': 'gho_ tokens from the gh CLI are not accepted here; 401/403 usually means the token is invalid or not active yet.'
     },
 
     'zh-TW': {
