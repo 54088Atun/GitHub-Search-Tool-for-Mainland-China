@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="USE GITHUB 开源宇宙导航">
+  <defs>
+    <linearGradient id="ug-bg" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8F5CFF"/>
+      <stop offset=".52" stop-color="#6A63FF"/>
+      <stop offset="1" stop-color="#2FA8FF"/>
+    </linearGradient>
+    <radialGradient id="ug-glow" cx=".26" cy=".14" r=".82">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="17" fill="url(#ug-bg)"/>
+  <rect width="64" height="64" rx="17" fill="url(#ug-glow)"/>
+
+  <!-- 星轨：绕核一圈，留一段开口，像彗星划过 -->
+  <ellipse cx="32" cy="34" rx="19" ry="7.6" transform="rotate(-26 32 34)"
+           fill="none" stroke="#ffffff" stroke-width="2.4" stroke-opacity=".78"
+           stroke-dasharray="58 32" stroke-dashoffset="18" stroke-linecap="round"/>
+
+  <!-- 星核 -->
+  <path d="M32 18.5 L35.6 29.7 L46 33 L35.6 36.4 L32 47.5 L28.4 36.4 L18 33 L28.4 29.7 Z"
+        fill="#ffffff"/>
+
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".16"/>
+</svg>

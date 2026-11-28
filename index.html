@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="USE GITHUB —— 流畅浏览 GitHub 全部开源项目的检索台：实时搜索、趋势榜单、README 预览、语言筛选与本地收藏。">
+<meta name="theme-color" content="#080b10">
+<title>USE GITHUB · 开源项目浏览器</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon.svg">
+</head>
+<body>
+
+<!-- ═══ SVG icon sprite ═══ -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 9.79 9.79z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0-.91-4.73s1.5-4.09-.1-8.07c0 0-1.34-.41-4.4 1.66a13.38 13.38 0 0 0-7 0c-3.06-2.07-4.4-1.66-4.4-1.66-1.6 3.98-.1 8.07-.1 8.07A5.07 5.07 0 0 0 3 4.75a5.44 5.44 0 0 0-1.5 3.97c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0-1 2.6V22"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79.89z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19.5 15.5l.8 2.2 2.2.8-2.2.8-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+</svg>
+
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══ Sidebar ═══ -->
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#" data-nav="explore">
+    <span class="brand-mark"><img class="brand-logo" src="assets/logo-mark.svg" width="36" height="36" alt="USE GITHUB 标识"></span>
+    <span class="brand-text"><strong>USE GITHUB</strong>
+      <em>开源宇宙导航</em>
+    </span>
+  </a>
+
+  <nav class="side-nav" id="sideNav">
+    <p class="nav-label">浏览</p>
+    <a class="nav-item is-active" data-nav="explore" href="#"><svg class="ic"><use href="#i-compass"/></svg><span>探索发现</span></a>
+    <a class="nav-item" data-nav="trending" href="#"><svg class="ic"><use href="#i-trend"/></svg><span>趋势榜单</span></a>
+    <a class="nav-item" data-ai-entry href="#"><svg class="ic"><use href="#i-spark"/></svg><span>AI 搜索</span><b class="nav-tag">NEW</b></a>
+    <a class="nav-item" data-nav="chat" href="#"><svg class="ic"><use href="#i-comment"/></svg><span>Chat Agent</span><b class="nav-tag">BETA</b></a>
+    <a class="nav-item" data-nav="favorites" href="#"><svg class="ic"><use href="#i-bookmark"/></svg><span>我的收藏</span><b class="nav-count" id="favCount" hidden>0</b></a>
+    <a class="nav-item" data-nav="recent" href="#"><svg class="ic"><use href="#i-clock"/></svg><span>最近浏览</span></a>
+    <p class="nav-label">快捷检索</p>
+    <a class="nav-item" data-quick="ai" href="#"><svg class="ic"><use href="#i-fire"/></svg><span>AI / 大模型</span></a>
+    <a class="nav-item" data-quick="web" href="#"><svg class="ic"><use href="#i-code"/></svg><span>前端与设计</span></a>
+    <a class="nav-item" data-quick="cli" href="#"><svg class="ic"><use href="#i-sliders"/></svg><span>开发者工具</span></a>
+    <a class="nav-item" data-quick="learn" href="#"><svg class="ic"><use href="#i-book"/></svg><span>学习与面试</span></a>
+  </nav>
+
+  <div class="side-langs">
+    <p class="nav-label">热门语言</p>
+    <div class="lang-cloud" id="langCloud"></div>
+  </div>
+
+  <div class="side-foot">
+    <button class="side-user" id="sideUser" hidden title="账户与登录"></button>
+    <button class="quota" id="quotaChip" title="查看 API 配额">
+      <svg class="ic"><use href="#i-lock"/></svg>
+      <span id="quotaText">读取配额…</span>
+    </button>
+    <button class="side-settings" id="openSettings"><svg class="ic"><use href="#i-settings"/></svg><span>设置</span></button>
+  </div>
+</aside>
+
+<!-- ═══ Main ═══ -->
+<main class="main">
+  <header class="topbar">
+    <div class="search-wrap" id="searchWrap">
+      <svg class="ic search-ic"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
+             placeholder="搜索仓库 / 用户，或直接写 GitHub 语法：language:go stars:>1000">
+      <button class="search-clear" id="searchClear" hidden aria-label="清空"><svg class="ic"><use href="#i-x"/></svg></button>
+      <kbd class="search-kbd">/</kbd>
+    </div>
+    <div class="type-seg" id="typeSeg" role="tablist" aria-label="搜索类型">
+      <button class="seg on" data-type="repositories">仓库</button>
+      <button class="seg" data-type="users">用户</button>
+    </div>
+    <button class="ai-toggle" id="aiToggle" title="AI 搜索：用一句话描述你要找的项目（自然语言转检索条件）">
+      <svg class="ic"><use href="#i-spark"/></svg><span>AI</span>
+    </button>
+    <div class="top-actions">
+      <div class="lang-wrap" id="langWrap">
+        <button class="icon-btn lang-btn" id="langBtn" title="切换界面语言" aria-label="切换界面语言" aria-haspopup="true" aria-expanded="false">中</button>
+        <div class="lang-menu" id="langMenu" role="menu" aria-label="界面语言" hidden></div>
+      </div>
+      <button class="icon-btn" id="viewToggle" title="切换视图：卡片 / 列表"><svg class="ic"><use href="#i-grid"/></svg></button>
+      <button class="icon-btn" id="themeToggle" title="切换明暗主题"><svg class="ic"><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+
+  <div class="mobile-nav">
+    <button class="mnav on" data-nav="explore">探索</button>
+    <button class="mnav" data-nav="trending">趋势</button>
+    <button class="mnav" data-nav="chat">对话</button>
+    <button class="mnav" data-nav="favorites">收藏</button>
+    <button class="mnav" data-nav="recent">最近</button>
+    <button class="mnav" id="mSettings">设置</button>
+  </div>
+
+  <section class="scroll-area" id="scrollArea">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-eyebrow"><i class="live-dot"></i>覆盖 GitHub 4 亿+ 公开仓库 · 实时检索</div>
+      <h1>在开源的宇宙里<br><span class="grad-text">找到下一个好项目</span></h1>
+      <p class="hero-sub">不用记住仓库名，用一句话描述你想要的东西。支持语言、星标、更新时间与 GitHub 原生检索语法。</p>
+      <div class="hero-chips">
+        <button class="hchip" data-query="AI 大模型 本地部署">本地大模型</button>
+        <button class="hchip" data-query="react admin dashboard template">后台模板</button>
+        <button class="hchip" data-query="python web scraping tutorial">爬虫入门</button>
+        <button class="hchip" data-query="self hosted 服务 部署">自建服务</button>
+        <button class="hchip" data-query="awesome list">Awesome 清单</button>
+      </div>
+      <div class="hero-cards">
+        <button class="ecard" data-entry="fresh">
+          <span class="ecard-ic" style="--c1:#7c5cff;--c2:#3ba0ff"><svg class="ic"><use href="#i-fire"/></svg></span>
+          <span class="ecard-t">今日新星</span>
+          <span class="ecard-d">24 小时内创建、star 增长最快</span>
+          <span class="ecard-go">进入 <svg class="ic"><use href="#i-external"/></svg></span>
+        </button>
+        <button class="ecard" data-entry="weekly">
+          <span class="ecard-ic" style="--c1:#ff8a3d;--c2:#ff4d6d"><svg class="ic"><use href="#i-trend"/></svg></span>
+          <span class="ecard-t">本周热门</span>
+          <span class="ecard-d">一周内高活跃、最受关注的仓库</span>
+          <span class="ecard-go">进入 <svg class="ic"><use href="#i-external"/></svg></span>
+        </button>
+        <button class="ecard" data-entry="alltime">
+          <span class="ecard-ic" style="--c1:#3fb950;--c2:#26c6a2"><svg class="ic"><use href="#i-star"/></svg></span>
+          <span class="ecard-t">历史最热</span>
+          <span class="ecard-d">全站 star 总数排名前列</span>
+          <span class="ecard-go">进入 <svg class="ic"><use href="#i-external"/></svg></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters" id="filters">
+      <div class="filter-left">
+        <div class="select-chip">
+          <span>语言</span>
+          <select id="fLang"><option value="">全部语言</option></select>
+          <svg class="ic"><use href="#i-chevron"/></svg>
+        </div>
+        <div class="select-chip">
+          <span>排序</span>
+          <select id="fSort">
+            <option value="best">最佳匹配</option>
+            <option value="stars">星标最多</option>
+            <option value="forks">Fork 最多</option>
+            <option value="updated">最近更新</option>
+          </select>
+          <svg class="ic"><use href="#i-chevron"/></svg>
+        </div>
+        <div class="select-chip">
+          <span>更新于</span>
+          <select id="fTime">
+            <option value="">不限时间</option>
+            <option value="7">最近 7 天</option>
+            <option value="30">最近 30 天</option>
+            <option value="90">最近 3 个月</option>
+            <option value="365">最近 1 年</option>
+          </select>
+          <svg class="ic"><use href="#i-chevron"/></svg>
+        </div>
+        <div class="select-chip">
+          <span>星标</span>
+          <select id="fStars">
+            <option value="">不限</option>
+            <option value="100">&gt; 100</option>
+            <option value="1000">&gt; 1k</option>
+            <option value="5000">&gt; 5k</option>
+            <option value="10000">&gt; 10k</option>
+            <option value="50000">&gt; 50k</option>
+          </select>
+          <svg class="ic"><use href="#i-chevron"/></svg>
+        </div>
+        <button class="filter-reset" id="filterReset" hidden>重置筛选</button>
+      </div>
+      <div class="filter-right">
+        <span class="view-hint" id="viewHint"></span>
+      </div>
+    </section>
+
+    <!-- Result head -->
+    <section class="result-head" id="resultHead" hidden>
+      <div>
+        <h2 id="resultTitle">搜索结果</h2>
+        <p class="result-sub" id="resultSub"></p>
+      </div>
+      <div class="result-actions">
+        <div class="entry-seg" id="entrySeg" hidden>
+          <button data-entry="fresh">今日新星</button>
+          <button data-entry="weekly">本周热门</button>
+          <button data-entry="alltime">历史最热</button>
+        </div>
+        <button class="ghost-btn" id="randomBtn" title="随机推荐一个高质量仓库"><svg class="ic"><use href="#i-fire"/></svg>手气不错</button>
+      </div>
+    </section>
+
+    <div class="ai-banner" id="aiBanner" hidden></div>
+
+    <section class="results" id="results"></section>
+
+    <div class="state-box" id="stateBox" hidden></div>
+
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button class="load-more" id="loadMoreBtn">加载更多</button>
+    </div>
+
+    <!-- Chat Agent -->
+    <section class="chat-page" id="chatPage" hidden>
+      <div class="chat-head">
+        <div class="chat-title-wrap">
+          <small>CHAT AGENT</small>
+          <h2>跟它聊聊开源</h2>
+          <p>找项目、做选型、问某个库怎么上手。它列出的 <code>owner/repo</code> 点一下就进详情页。</p>
+          <div class="chat-ctx" id="chatCtx" hidden></div>
+        </div>
+        <div class="chat-head-actions">
+          <button class="ghost-btn" id="chatHistory">历史对话<span class="chat-hist-badge" id="chatHistBadge" hidden></span></button>
+          <button class="ghost-btn" id="chatExport">导出对话</button>
+          <button class="ghost-btn" id="chatClear">清空对话</button>
+          <button class="ghost-btn" id="chatSettings">AI 设置</button>
+        </div>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <div class="chat-compose">
+        <textarea id="chatInput" rows="2" placeholder="比如：帮我找 3 个适合上手的 Go 微服务框架"></textarea>
+        <button class="primary-btn chat-send" id="chatSend">发送</button>
+      </div>
+      <div class="chat-tips">Enter 发送 · Shift + Enter 换行 · 离开这一页会自动开新对话，旧的存进「历史对话」</div>
+    </section>
+
+    <footer class="foot">
+      <span>数据实时来自 GitHub REST API v3</span>
+      <span class="dot">·</span>
+      <span>仅检索公开仓库</span>
+      <span class="dot">·</span>
+      <span>本地收藏与缓存，不上传任何数据</span>
+    </footer>
+  </section>
+</main>
+
+<!-- ═══ Drawer ═══ -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-title-wrap">
+      <small id="drawerKicker">仓库详情</small>
+      <h3 id="drawerTitle">—</h3>
+    </div>
+    <div class="drawer-head-actions">
+      <button class="icon-btn" id="drawerStar" title="收藏"><svg class="ic"><use href="#i-bookmark"/></svg></button>
+      <button class="icon-btn" id="drawerCopy" data-copy-label="仓库地址" title="复制仓库地址"><svg class="ic"><use href="#i-copy"/></svg></button>
+      <button class="icon-btn" id="drawerOpen" title="在 GitHub 打开"><svg class="ic"><use href="#i-external"/></svg></button>
+      <button class="icon-btn" id="drawerClose" title="关闭"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="drawer-tabs" id="drawerTabs">
+    <button class="dtab on" data-tab="readme">README</button>
+    <button class="dtab" data-tab="about">概览</button>
+    <button class="dtab" data-tab="ai">AI 助手</button>
+    <button class="dtab" data-tab="people">贡献者</button>
+    <button class="dtab" data-tab="releases">Releases</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+<div class="overlay" id="overlay" hidden></div>
+
+<!-- ═══ Chat 历史对话 ═══ -->
+<div class="modal-layer" id="chatHistLayer" hidden>
+  <div class="modal chat-hist-modal">
+    <div class="modal-head">
+      <h3>历史对话</h3>
+      <div class="chat-hist-head-actions">
+        <span class="chat-hist-num" id="chatHistNum"></span>
+        <button class="ghost-btn" id="chatHistNew">新对话</button>
+      </div>
+    </div>
+    <div class="modal-body chat-hist-body">
+      <div class="chat-hist-list" id="chatHistList"></div>
+    </div>
+    <div class="modal-foot chat-hist-foot">
+      <button class="ghost-btn danger" id="chatHistClearAll">清空全部历史</button>
+      <button class="ghost-btn" id="chatHistClose">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Settings modal ═══ -->
+<div class="modal-layer" id="settingsLayer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h3 id="settingsTitle">设置</h3>
+      <button class="icon-btn" id="settingsClose"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="tokenInput">GitHub Personal Access Token <em>可选</em></label>
+        <input id="tokenInput" type="password" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+        <p class="hint">未填写时匿名访问：搜索 10 次/分钟、其余接口 60 次/小时。填入只读 token（无需任何 scope）后搜索提升至 30 次/分钟、接口 5000 次/小时。token 只保存在本机浏览器。</p>
+        <a class="link-mini" href="https://github.com/settings/tokens/new?description=USE%20GITHUB&scopes=" target="_blank" rel="noopener">去创建一个 token ↗</a>
+      </div>
+
+      <div class="field-group" id="aiSettings">
+        <div class="group-head">
+          <span><svg class="ic"><use href="#i-spark"/></svg>AI 搜索</span>
+          <small>兼容 OpenAI Chat Completions 接口</small>
+        </div>
+        <div class="field">
+          <label for="aiBase">API 地址</label>
+          <input id="aiBase" type="text" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="aiKey">API Key</label>
+          <input id="aiKey" type="password" placeholder="sk-..." autocomplete="off">
+          <p class="hint">Key 只保存在本机浏览器，请求直接发往你填写的地址，不经过任何中间服务。开启 AI 搜索后，一句「想要一个能本地跑的中文大模型」就会被转成对应的检索条件。</p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="aiModel">模型</label>
+            <input id="aiModel" type="text" placeholder="gpt-4o-mini" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field field-action">
+            <label>&nbsp;</label>
+            <button class="ghost-btn" id="aiTest" type="button">测试连接</button>
+          </div>
+        </div>
+        <div class="ai-presets">
+          <span>常用：</span>
+          <button data-preset="openai">OpenAI</button>
+          <button data-preset="deepseek">DeepSeek</button>
+          <button data-preset="moonshot">Kimi</button>
+          <button data-preset="ollama">Ollama</button>
+        </div>
+        <label class="switch-row" for="aiTrAuto">
+          <input type="checkbox" id="aiTrAuto">
+          <span class="sw-box"></span>
+          <span class="sw-text">打开项目时自动把 README 翻译成当前界面语言
+            <small>逐段翻译，整篇都会翻完，代码块和链接保持原样；超长文档最多翻前 20000 字符</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="perPageInput">每页条数</label>
+          <select id="perPageInput">
+            <option value="20">20</option>
+            <option value="30" selected>30</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="themeSelect">主题</label>
+          <select id="themeSelect">
+            <option value="dark">深色</option>
+            <option value="light">浅色</option>
+            <option value="auto">跟随系统</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="langSelect">界面语言</label>
+        <select id="langSelect">
+          <option value="zh-CN">简体中文</option>
+        </select>
+        <p class="hint">切换后整个界面的菜单、按钮与提示会立即更新，仓库内容保持原文。</p>
+      </div>
+      <div class="field-group" id="accountSettings">
+        <div class="group-head">
+          <span><svg class="ic"><use href="#i-users"/></svg>账户</span>
+          <small>账户只保存在本机浏览器</small>
+        </div>
+        <div class="acct-current" id="acctCurrent"></div>
+        <div class="acct-list" id="acctList"></div>
+        <div class="acct-add">
+          <div class="field-row">
+            <div class="field">
+              <label for="newAcctUser">新账号</label>
+              <input id="newAcctUser" type="text" placeholder="3-20 位字母 / 数字 / _ . -" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="newAcctPass">密码（至少 6 位）</label>
+              <input id="newAcctPass" type="password" placeholder="••••••" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="newAcctName">显示名称（可选）</label>
+              <input id="newAcctName" type="text" placeholder="不填就用账号名" autocomplete="off">
+            </div>
+            <div class="field field-action">
+              <label>&nbsp;</label>
+              <button class="ghost-btn" id="addAcctBtn" type="button">添加账户</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label>本地数据</label>
+        <div class="field-btns">
+          <button class="ghost-btn" id="clearCache">清空请求缓存</button>
+          <button class="ghost-btn danger" id="clearFav">清空收藏</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="primary-btn" id="settingsSave">保存设置</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Toast ═══ -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══ Image lightbox ═══ -->
+<div id="imgView" hidden>
+  <img alt="">
+  <span class="iv-x">点击任意处关闭</span>
+</div>
+
+<script src="assets/js/langs.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/markdown.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
