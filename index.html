@@ -6,7 +6,7 @@
 <meta name="description" content="USE GITHUB —— 流畅浏览 GitHub 全部开源项目的检索台：实时搜索、趋势榜单、README 预览、语言筛选与本地收藏。">
 <meta name="theme-color" content="#080b10">
 <title>USE GITHUB · 开源项目浏览器</title>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261130r">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 </head>
@@ -90,6 +90,10 @@
 <!-- ═══ Main ═══ -->
 <main class="main">
   <header class="topbar">
+    <a class="mobile-brand" href="#" data-nav="explore" aria-label="USE GITHUB 首页">
+      <img src="assets/logo-mark.svg" width="30" height="30" alt="">
+      <strong>USE GITHUB</strong>
+    </a>
     <div class="search-wrap" id="searchWrap">
       <svg class="ic search-ic"><use href="#i-search"/></svg>
       <input id="searchInput" type="search" autocomplete="off" spellcheck="false"
@@ -116,12 +120,24 @@
   </header>
 
   <div class="mobile-nav">
-    <button class="mnav on" data-nav="explore">探索</button>
-    <button class="mnav" data-nav="trending">趋势</button>
-    <button class="mnav" data-nav="chat">对话</button>
-    <button class="mnav" data-nav="favorites">收藏</button>
-    <button class="mnav" data-nav="recent">最近</button>
-    <button class="mnav" id="mSettings">设置</button>
+    <button class="mnav on" data-nav="explore" aria-label="探索发现">
+      <svg class="ic"><use href="#i-compass"/></svg><span>探索</span>
+    </button>
+    <button class="mnav" data-nav="trending" aria-label="趋势榜单">
+      <svg class="ic"><use href="#i-trend"/></svg><span>趋势</span>
+    </button>
+    <button class="mnav" data-nav="chat" aria-label="Chat Agent">
+      <svg class="ic"><use href="#i-comment"/></svg><span>对话</span>
+    </button>
+    <button class="mnav" data-nav="favorites" aria-label="我的收藏">
+      <svg class="ic"><use href="#i-bookmark"/></svg><span>收藏</span>
+    </button>
+    <button class="mnav" data-nav="recent" aria-label="最近浏览">
+      <svg class="ic"><use href="#i-clock"/></svg><span>最近</span>
+    </button>
+    <button class="mnav" id="mSettings" aria-label="设置">
+      <svg class="ic"><use href="#i-settings"/></svg><span>设置</span>
+    </button>
   </div>
 
   <section class="scroll-area" id="scrollArea">
@@ -462,9 +478,12 @@
   <span class="iv-x">点击任意处关闭</span>
 </div>
 
-<script src="assets/js/langs.js"></script>
-<script src="assets/js/i18n.js"></script>
-<script src="assets/js/markdown.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/langs.js?v=20261130r"></script>
+<script src="assets/js/i18n.js?v=20261130r"></script>
+<script src="assets/js/markdown.js?v=20261130r"></script>
+<script src="assets/js/app.js?v=20261130r"></script>
 </body>
 </html>
+
+
+

@@ -14,7 +14,7 @@
   /* ── 基础转义 ── */
   function escapeHtml(s) {
     return String(s)
-      .replace(/&(?!(amp|lt|gt|quot|#\d+|nbsp|apos);)/g, '&amp;')
+      .replace(/&(?!(amp|lt|gt|quot|#\d+|#x[0-9a-fA-F]+|nbsp|apos|middot|hellip|mdash|ndash|times|divide|rarr|larr|copy|reg|trade|bull|ldquo|rdquo|lsquo|rsquo|laquo|raquo|deg|plusmn|frac12|frac14|frac34|sup2|sup3|micro|para|sect|dagger|euro|pound|yen|cent);)/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');

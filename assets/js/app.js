@@ -2522,7 +2522,10 @@
     linkifyRepos(log);
     var page = document.getElementById('chatPage');
     var area = $('#scrollArea');
-    if (area && page && !page.hidden) area.scrollTop = area.scrollHeight;
+    if (area && page && !page.hidden) {
+      // 只有初始欢迎语时停在顶部，避免手机端一进来就把标题栏滚走
+      area.scrollTop = chatMsgs.length > 1 ? area.scrollHeight : 0;
+    }
     needLoad.forEach(loadChatRepos);
   }
 
@@ -4512,7 +4515,7 @@
   function applyView() {
     var grid = $('#results');
     var mobile = window.innerWidth < 720;
-    var view = mobile ? 'list' : state.view;
+    var view = mobile ? 'grid' : state.view;
     grid.classList.toggle('is-list', view === 'list');
     var icon = $('#viewToggle').querySelector('use');
     if (icon) icon.setAttribute('href', view === 'list' ? '#i-list' : '#i-grid');

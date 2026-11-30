@@ -16,6 +16,12 @@ Pure front-end, zero dependencies, zero build: no framework, no CDN, just open i
 
 ![Chat Agent](preview-chat.png)
 
+![Mobile home](preview-mobile-home.png)
+
+![Mobile search](preview-mobile-search.png)
+
+![Mobile detail drawer](preview-mobile-drawer.png)
+
 <p align="center"><img src="preview-logo.png" width="480" alt="USE GITHUB logo"></p>
 
 ## English
@@ -83,6 +89,16 @@ python -m http.server 8787
 - Card and list views; narrow screens switch to list automatically
 - Keyboard: `/` or `Ctrl/Cmd + K` focuses search, `Esc` closes the drawer
 - Local cache: search results 10 minutes, README 15 minutes, so paging and going back are almost instant
+
+**Mobile browser**
+
+- Below 720px the desktop sidebar is replaced by a brand bar, a full-width search row, and a six-item bottom dock (Explore / Trending / Chat / Saved / Recent / Settings)
+- Results are a compact three-column work wall: 16:9 live screenshots, two-line titles and descriptions, star count only, so more projects fit on one screen; category chips, quick searches, and result filters scroll horizontally instead of squeezing into a grid
+- The detail drawer opens full-screen with a grabber and a 16:9 runtime screenshot; Settings and chat history become bottom sheets with a fixed save button
+- Chat keeps the composer above the dock, so the input never scrolls away; the welcome state stays at the top instead of jumping to the bottom
+- Search history is capped at 42% of the viewport height, with each row and its delete button kept finger-sized
+- `viewport-fit=cover` and safe-area padding handle notched phones; search and settings inputs use 16px text to stop iOS from zooming on focus
+- Layout verified at 320, 375, 390 and 430px portrait widths; landscape keeps the compact tablet-style nav and remains usable
 
 ### Configuring AI search
 
@@ -180,7 +196,7 @@ The second entry in the sidebar is "Chat Agent". It is not the same as the AI as
 Cards and the detail header prefer a live screenshot of the project's homepage (captured by thum.io; the homepage URL is sent to that service). When there is no homepage, or the screenshot fails, it falls back to GitHub's auto-generated repository card:
 
 - A 104px banner at the top of each card, slightly zooming on hover
-- A 148px image at the top of the drawer; the cursor becomes a magnifier and clicking opens the original (README images open the same way)
+- A 16:9 hero at the top of the drawer (about 210px on desktop, full-width on mobile); the cursor becomes a magnifier and clicking opens the original (README images open the same way)
 - The viewer shows the original image; click anywhere or press `Esc` to close
 - If both the live screenshot and the GitHub preview fail (no network, or a repository too new to have one), there is no broken image: a gradient placeholder shows `owner/repo`
 
@@ -226,6 +242,11 @@ USE-GITHUB/
 ├── preview-chat.png        # Chat Agent screen
 ├── preview-language.png    # English interface
 ├── preview-logo.png        # logo showcase (sizes / light and dark)
+├── preview-mobile-home.png # mobile home
+├── preview-mobile-search.png
+├── preview-mobile-drawer.png
+├── preview-mobile-chat.png
+├── preview-mobile-settings.png
 ├── start.bat               # one-click local server
 └── README.md
 ```
@@ -343,6 +364,16 @@ python -m http.server 8787
 - 键盘：`/` 或 `Ctrl/Cmd + K` 聚焦搜索，`Esc` 关闭抽屉
 - 本地缓存搜索结果 10 分钟、README 15 分钟，翻页和回退几乎零等待
 
+**手机浏览器**
+
+- 720px 以下不再压缩桌面侧栏，改成「品牌顶栏 + 全宽搜索行 + 底部六项 Dock」（探索 / 趋势 / 对话 / 收藏 / 最近 / 设置）
+- 结果卡改成三列作品墙：16:9 运行截图、两行标题和简介、只保留星标数，一屏能看到更多作品；分类、快捷词和筛选条改成横向滑动，不再挤成多行小格子
+- 详情抽屉全屏上滑，带 grabber 和 16:9 运行截图；设置、历史对话改成底部 Sheet，保存按钮固定在底部
+- Chat 输入条固定在 Dock 上方，不随聊天记录滚走；空状态停在顶部，不会一进来就把标题栏滚没
+- 搜索历史浮层最高占 42% 屏高，单条记录和删除按钮都按手指点击尺寸留白
+- 已处理刘海屏安全区；搜索框和设置输入框统一 16px，避免 iOS 聚焦时自动放大
+- 已在 320 / 375 / 390 / 430px 竖屏验证；横屏保留紧凑平板导航，仍可正常使用
+
 ### AI 搜索怎么配
 
 AI 不是开箱可用的，得填自己的模型接口——页面不内置任何 Key，也不替谁付账。打开「设置」→「AI 搜索」：
@@ -439,7 +470,7 @@ AI 不是开箱可用的，得填自己的模型接口——页面不内置任�
 GitHub 给每个公开仓库自动生成一张预览图（`opengraph.githubassets.com`），页面直接用这张：
 
 - 列表卡片顶部一条 104px 横幅，鼠标上去轻微放大
-- 详情页顶部一张 148px 大图，鼠标是放大镜，点开看原图（README 正文里的图片同样点开看）
+- 详情页顶部一张 16:9 大图（桌面约 210px，手机全宽），鼠标是放大镜，点开看原图（README 正文里的图片同样点开看）
 - 大图看的是原图，点任意处或按 `Esc` 关闭
 - 图没加载出来（网络不通、仓库太新还没生成）时不会留破图，自动退回渐变占位块，上面显示 `owner/repo`
 
@@ -485,6 +516,11 @@ USE-GITHUB/
 ├── preview-chat.png        # 界面预览（Chat Agent 页）
 ├── preview-language.png    # 界面预览（英文界面）
 ├── preview-logo.png        # 标识展示（尺寸 / 深浅底）
+├── preview-mobile-home.png # 手机首页
+├── preview-mobile-search.png
+├── preview-mobile-drawer.png
+├── preview-mobile-chat.png
+├── preview-mobile-settings.png
 ├── start.bat               # 一键启动本地服务
 └── README.md
 ```
